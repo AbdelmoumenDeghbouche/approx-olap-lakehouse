@@ -38,8 +38,9 @@ def _count(spark, sql, snapshot=None):
     return spark.sql(sql).first()[0]
 
 
-def _latest_snapshot(spark):
-    return spark.sql(f"SELECT snapshot_id FROM {S}.snapshots ORDER BY committed_at DESC LIMIT 1").first()[0]
+def _latest_snapshot(spark, operation="%"):   # "append" = the snapshot that ingest wrote
+    return spark.sql(f"""SELECT snapshot_id FROM {S}.snapshots WHERE operation LIKE '{operation}'
+                         ORDER BY committed_at DESC LIMIT 1""").first()[0]
 
 
 def run(spark):
@@ -52,7 +53,7 @@ def run(spark):
     if failed:
         raise RuntimeError(f"data-quality FAIL: {failed} - fix the source before analysing")
 
-    before = _latest_snapshot(spark)
+    before = _latest_snapshot(spark, "append")  # so a second run still time-travels to the unfixed data
     if _count(spark, HELPFUL_BAD):
         spark.sql(FIX_SQL)                      # Iceberg writes a NEW snapshot; the old one is untouched
     after = _latest_snapshot(spark)
