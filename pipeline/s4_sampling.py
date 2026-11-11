@@ -6,7 +6,7 @@ Part A  AVG(score) from a 0.1 %, 1 % and 10 % random sample, with a 95 % confide
 Part B  AVG(score) GROUP BY year with a 1 % budget. A uniform sample misses the small years (1999 has
         6 reviews). A stratified sample gives every year a minimum share of the budget first.
 
-Spark draws the sample once to show the real query path; the 200 repetitions run in NumPy on the
+Spark draws the sample once to show the real query path; the 1,000 repetitions run in NumPy on the
 two columns involved (568k numbers fit in memory), because the statistics are the point, not the engine.
 """
 import math

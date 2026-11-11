@@ -38,3 +38,14 @@ def test_countmin_never_undercounts_and_merges():
     assert (left.table == whole.table).all()
     truth = {x: items.count(x) for x in set(items[:300])}
     assert all(whole.estimate(x) >= n for x, n in truth.items())
+
+
+def test_countmin_answers_with_the_smallest_counter():
+    # 2,000 items, each added 5 times: N = 10,000 over 100 columns, so one row over-counts by ~100 on average.
+    # Taking the minimum of 4 rows must do better than one row; taking the maximum would do worse.
+    cms = CountMin(width=100, depth=4)
+    for _ in range(5):
+        for k in range(2_000):
+            cms.add(f"i{k}")
+    mean_over = sum(cms.estimate(f"i{k}") - 5 for k in range(2_000)) / 2_000
+    assert mean_over < (10_000 - 5) / 100

@@ -3,7 +3,7 @@
 The query: "how many reviews from day d1 to day d2 (inclusive) with a score from s1 to s2?"
 Days and scores are array positions: day 0 is the first review date, score position 0 means 1 star.
 
-full array    exact. Reads every cell inside the range: up to 4,767 days x 5 scores.
+full array    exact. Reads every cell inside the range: up to 4,768 days x 5 scores.
 prefix sums   exact, same size. Reads 4 cells, whatever the range (Ho et al., SIGMOD 1997).
 histogram     approximate and smaller. Days are cut into buckets; it stores one total per
               (bucket, score) and assumes the reviews inside a bucket are spread evenly over its days.
