@@ -1,0 +1,109 @@
+{
+  "bronze_counts": {
+    "reviews": 568454,
+    "users": 256059,
+    "products": 74258
+  },
+  "silver_rows": 568173,
+  "exact_copies_dropped": 281,
+  "raw_file_bytes": 122104202,
+  "bronze": {
+    "bytes": 106666827,
+    "files": 1
+  },
+  "silver": {
+    "bytes": 6736992,
+    "files": 14
+  },
+  "partitions": [
+    {
+      "year": 1999,
+      "record_count": 6,
+      "file_count": 1
+    },
+    {
+      "year": 2000,
+      "record_count": 32,
+      "file_count": 1
+    },
+    {
+      "year": 2001,
+      "record_count": 13,
+      "file_count": 1
+    },
+    {
+      "year": 2002,
+      "record_count": 73,
+      "file_count": 1
+    },
+    {
+      "year": 2003,
+      "record_count": 132,
+      "file_count": 1
+    },
+    {
+      "year": 2004,
+      "record_count": 561,
+      "file_count": 1
+    },
+    {
+      "year": 2005,
+      "record_count": 1334,
+      "file_count": 1
+    },
+    {
+      "year": 2006,
+      "record_count": 6666,
+      "file_count": 1
+    },
+    {
+      "year": 2007,
+      "record_count": 22285,
+      "file_count": 1
+    },
+    {
+      "year": 2008,
+      "record_count": 34157,
+      "file_count": 1
+    },
+    {
+      "year": 2009,
+      "record_count": 55287,
+      "file_count": 1
+    },
+    {
+      "year": 2010,
+      "record_count": 85827,
+      "file_count": 1
+    },
+    {
+      "year": 2011,
+      "record_count": 163199,
+      "file_count": 1
+    },
+    {
+      "year": 2012,
+      "record_count": 198601,
+      "file_count": 1
+    }
+  ],
+  "pruning": {
+    "avg_score_all_years": {
+      "files_read": 14,
+      "files_skipped": 0,
+      "bytes_read": 6736992,
+      "rows_read": 568173
+    },
+    "avg_score_2012_only": {
+      "files_read": 1,
+      "files_skipped": 13,
+      "bytes_read": 2260252,
+      "rows_read": 198601
+    }
+  },
+  "seconds": {
+    "bronze": 23.1,
+    "bronze_and_silver": 36.7
+  },
+  "stage_seconds": 40.0
+}

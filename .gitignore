@@ -1,0 +1,14 @@
+# local Python environment and Windows Hadoop helpers (downloaded by lakehouse/spark.py)
+.venv/
+.hadoop/
+__pycache__/
+.pytest_cache/
+# the dataset is downloaded, never committed; the lake is rebuilt by `python run.py`
+data/
+warehouse/
+spark-warehouse/
+metastore_db/
+derby.log
+# never commit credentials
+.env
+*.pem

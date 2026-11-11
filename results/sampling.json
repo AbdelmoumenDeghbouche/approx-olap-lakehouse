@@ -1,0 +1,171 @@
+{
+  "true_avg_score": 4.1832,
+  "rows": 568173,
+  "runs": 1000,
+  "spark_one_percent_sample": {
+    "rows": 5778,
+    "estimate": 4.1674,
+    "ci_half_width": 0.034
+  },
+  "uniform": [
+    {
+      "fraction": 0.001,
+      "avg_sample_rows": 567,
+      "mean_abs_error": 0.0459,
+      "max_abs_error": 0.1886,
+      "avg_ci_half_width": 0.1078,
+      "ci_coverage": 0.937
+    },
+    {
+      "fraction": 0.01,
+      "avg_sample_rows": 5682,
+      "mean_abs_error": 0.0137,
+      "max_abs_error": 0.0555,
+      "avg_ci_half_width": 0.0341,
+      "ci_coverage": 0.947
+    },
+    {
+      "fraction": 0.1,
+      "avg_sample_rows": 56815,
+      "mean_abs_error": 0.0044,
+      "max_abs_error": 0.0183,
+      "avg_ci_half_width": 0.0108,
+      "ci_coverage": 0.959
+    }
+  ],
+  "group_by_year": {
+    "budget_rows": 5682,
+    "stratified_rows_used": 5677,
+    "uniform_avg_years_missing": 3.33,
+    "stratified_years_missing": 0,
+    "per_year": [
+      {
+        "year": 1999,
+        "reviews": 6,
+        "stratified_rows": 6,
+        "true_avg": 5.0,
+        "uniform_mean_rel_error": 0.0,
+        "uniform_runs_missing": 950,
+        "stratified_mean_rel_error": 0.0
+      },
+      {
+        "year": 2000,
+        "reviews": 32,
+        "stratified_rows": 32,
+        "true_avg": 4.5312,
+        "uniform_mean_rel_error": 0.1394,
+        "uniform_runs_missing": 728,
+        "stratified_mean_rel_error": 0.0
+      },
+      {
+        "year": 2001,
+        "reviews": 13,
+        "stratified_rows": 13,
+        "true_avg": 3.5385,
+        "uniform_mean_rel_error": 0.4136,
+        "uniform_runs_missing": 886,
+        "stratified_mean_rel_error": 0.0
+      },
+      {
+        "year": 2002,
+        "reviews": 73,
+        "stratified_rows": 73,
+        "true_avg": 4.7123,
+        "uniform_mean_rel_error": 0.0871,
+        "uniform_runs_missing": 491,
+        "stratified_mean_rel_error": 0.0
+      },
+      {
+        "year": 2003,
+        "reviews": 132,
+        "stratified_rows": 101,
+        "true_avg": 4.3258,
+        "uniform_mean_rel_error": 0.1608,
+        "uniform_runs_missing": 266,
+        "stratified_mean_rel_error": 0.0101
+      },
+      {
+        "year": 2004,
+        "reviews": 561,
+        "stratified_rows": 104,
+        "true_avg": 4.3922,
+        "uniform_mean_rel_error": 0.1016,
+        "uniform_runs_missing": 5,
+        "stratified_mean_rel_error": 0.019
+      },
+      {
+        "year": 2005,
+        "reviews": 1334,
+        "stratified_rows": 110,
+        "true_avg": 4.446,
+        "uniform_mean_rel_error": 0.0546,
+        "uniform_runs_missing": 0,
+        "stratified_mean_rel_error": 0.0187
+      },
+      {
+        "year": 2006,
+        "reviews": 6666,
+        "stratified_rows": 153,
+        "true_avg": 4.3129,
+        "uniform_mean_rel_error": 0.027,
+        "uniform_runs_missing": 0,
+        "stratified_mean_rel_error": 0.0178
+      },
+      {
+        "year": 2007,
+        "reviews": 22285,
+        "stratified_rows": 278,
+        "true_avg": 4.3915,
+        "uniform_mean_rel_error": 0.0137,
+        "uniform_runs_missing": 0,
+        "stratified_mean_rel_error": 0.0118
+      },
+      {
+        "year": 2008,
+        "reviews": 34157,
+        "stratified_rows": 374,
+        "true_avg": 4.3455,
+        "uniform_mean_rel_error": 0.0111,
+        "uniform_runs_missing": 0,
+        "stratified_mean_rel_error": 0.0111
+      },
+      {
+        "year": 2009,
+        "reviews": 55287,
+        "stratified_rows": 543,
+        "true_avg": 4.3006,
+        "uniform_mean_rel_error": 0.0097,
+        "uniform_runs_missing": 0,
+        "stratified_mean_rel_error": 0.0096
+      },
+      {
+        "year": 2010,
+        "reviews": 85827,
+        "stratified_rows": 788,
+        "true_avg": 4.1993,
+        "uniform_mean_rel_error": 0.0083,
+        "uniform_runs_missing": 0,
+        "stratified_mean_rel_error": 0.0092
+      },
+      {
+        "year": 2011,
+        "reviews": 163199,
+        "stratified_rows": 1409,
+        "true_avg": 4.1434,
+        "uniform_mean_rel_error": 0.0064,
+        "uniform_runs_missing": 0,
+        "stratified_mean_rel_error": 0.007
+      },
+      {
+        "year": 2012,
+        "reviews": 198601,
+        "stratified_rows": 1693,
+        "true_avg": 4.118,
+        "uniform_mean_rel_error": 0.0058,
+        "uniform_runs_missing": 0,
+        "stratified_mean_rel_error": 0.0063
+      }
+    ]
+  },
+  "stage_seconds": 30.0
+}

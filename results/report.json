@@ -1,0 +1,10 @@
+{
+  "charts": [
+    "charts/cube_sizes.png",
+    "charts/sampling_error.png",
+    "charts/group_by_year.png",
+    "charts/range_tradeoff.png"
+  ],
+  "results_md": "results/RESULTS.md",
+  "stage_seconds": 1.5
+}

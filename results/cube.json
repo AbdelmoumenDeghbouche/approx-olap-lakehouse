@@ -1,0 +1,193 @@
+{
+  "build_seconds": 2.6,
+  "cuboid_rows": {
+    "ALL": 1,
+    "score": 5,
+    "year": 14,
+    "year,score": 62,
+    "product": 74258,
+    "product,score": 137071,
+    "product,year": 147687,
+    "product,year,score": 227355
+  },
+  "cube_rows_total": 586453,
+  "base_rows": 568173,
+  "cube_bytes": 3501642,
+  "base_bytes": 6737036,
+  "questions": {
+    "roll_up_avg_score_per_year": {
+      "same_answer": true,
+      "from_base_table": {
+        "files_read": 14,
+        "files_skipped": 0,
+        "bytes_read": 6737036,
+        "rows_read": 568173,
+        "ms": 417
+      },
+      "from_cube": {
+        "files_read": 1,
+        "files_skipped": 7,
+        "bytes_read": 1868,
+        "rows_read": 14,
+        "ms": 138
+      },
+      "answer": [
+        [
+          1999,
+          5.0
+        ],
+        [
+          2000,
+          4.53125
+        ],
+        [
+          2001,
+          3.5384615384615383
+        ],
+        [
+          2002,
+          4.712328767123288
+        ],
+        [
+          2003,
+          4.325757575757576
+        ],
+        [
+          2004,
+          4.392156862745098
+        ],
+        [
+          2005,
+          4.446026986506746
+        ],
+        [
+          2006,
+          4.312931293129313
+        ],
+        [
+          2007,
+          4.391518958940992
+        ],
+        [
+          2008,
+          4.345522147729602
+        ],
+        [
+          2009,
+          4.300631251469604
+        ],
+        [
+          2010,
+          4.1993312127885165
+        ],
+        [
+          2011,
+          4.143389359003425
+        ],
+        [
+          2012,
+          4.117970201559912
+        ]
+      ]
+    },
+    "dice_2012_reviews_per_score": {
+      "same_answer": true,
+      "from_base_table": {
+        "files_read": 1,
+        "files_skipped": 12,
+        "bytes_read": 2260252,
+        "rows_read": 198601,
+        "ms": 333
+      },
+      "from_cube": {
+        "files_read": 1,
+        "files_skipped": 7,
+        "bytes_read": 2501,
+        "rows_read": 62,
+        "ms": 181
+      },
+      "answer": [
+        [
+          1,
+          20353
+        ],
+        [
+          2,
+          11208
+        ],
+        [
+          3,
+          15601
+        ],
+        [
+          4,
+          28934
+        ],
+        [
+          5,
+          122505
+        ]
+      ]
+    },
+    "top10_products_by_reviews": {
+      "same_answer": true,
+      "from_base_table": {
+        "files_read": 14,
+        "files_skipped": 0,
+        "bytes_read": 6737036,
+        "rows_read": 568173,
+        "ms": 610
+      },
+      "from_cube": {
+        "files_read": 1,
+        "files_skipped": 7,
+        "bytes_read": 513240,
+        "rows_read": 74258,
+        "ms": 210
+      },
+      "answer": [
+        [
+          "B007JFMH8M",
+          913
+        ],
+        [
+          "B0026RQTGE",
+          631
+        ],
+        [
+          "B002QWHJOU",
+          631
+        ],
+        [
+          "B002QWP89S",
+          631
+        ],
+        [
+          "B002QWP8H0",
+          631
+        ],
+        [
+          "B003B3OOPA",
+          623
+        ],
+        [
+          "B001EO5Q64",
+          567
+        ],
+        [
+          "B000VK8AVK",
+          564
+        ],
+        [
+          "B0013NUGDE",
+          564
+        ],
+        [
+          "B001RVFEP2",
+          564
+        ]
+      ]
+    }
+  },
+  "stage_seconds": 5.6
+}
