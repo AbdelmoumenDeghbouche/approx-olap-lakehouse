@@ -58,7 +58,7 @@ hidden partitioning, and per-file statistics. The project uses each of these and
 | `s1_ingest` | raw → bronze → silver; hidden partitioning prunes files | a 2012-only query reads **1 of 14** files (198,601 of 568,173 rows) |
 | `s2_quality` | checks with a severity; repair without losing history | 2 rows with more helpful than total votes, fixed by rewriting **1 of 14** files; time travel still shows them. 173,042 reviews (30%) are cross-listed copies |
 | `s3_cube` | the full cube, and what it saves | the cube (586,453 rows) is **bigger than the data**; AVG per year reads 1,868 bytes instead of 6,737,036, with the same answer |
-| `s4_sampling` | answers from samples, with an honest error bar | 1% sample: error 0.014 stars, interval right in 94.7% of 1,000 runs; uniform sampling loses 3.3 of 14 years, stratified loses none |
+| `s4_sampling` | answers from samples, with an honest error bar | 1% sample: error 0.013 stars, interval right in 95.0% of 1,000 runs; uniform sampling loses 3.3 of 14 years, stratified loses none |
 | `s5_sketches` | distinct counts and frequencies in kilobytes | 2,048-byte HyperLogLog: 261,232 vs 256,059 users (+2.0%, theory ±2.3%); Count-Min never under-counts |
 | `s6_range_queries` | exact vs compressed range-sum cube | prefix sums: 4 cells per query instead of 1,274 on average; see the finding above |
 
@@ -100,7 +100,7 @@ results/                   JSON per stage, charts/, RESULTS.md
 
 Nothing in the stages names a machine. To run on a cluster with S3, three settings in `lakehouse/spark.py`
 change: the master (a cluster instead of `local[*]`), the catalog (AWS Glue or an Iceberg REST catalog instead
-of `hadoop`), and the warehouse (`s3://bucket/warehouse` instead of a local folder), plus the AWS jars. This
+of `hadoop`), and the warehouse (an S3 bucket instead of a local folder), plus the AWS jars. This
 repository has only been run locally. The cloud version is a design, not a measured result.
 
 ## Limits, stated plainly

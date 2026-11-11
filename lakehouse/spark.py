@@ -1,7 +1,7 @@
 """Builds the one SparkSession every stage uses: Spark on this machine + an Iceberg catalog named `lake`.
 
 Nothing here is specific to a laptop except `master("local[*]")` and the warehouse path. Point the
-warehouse at `s3a://bucket/warehouse` and the master at a cluster, and the same stages run in the cloud.
+warehouse at an S3 bucket and the master at a cluster, and the same stages run in the cloud.
 """
 import hashlib
 import os

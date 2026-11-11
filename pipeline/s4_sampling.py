@@ -19,8 +19,8 @@ from lakehouse import config
 Z95 = 1.96
 
 
-def _load(spark):
-    t = spark.table(config.SILVER).select("score", F.year("review_ts").alias("year")).toArrow()
+def _load(spark):   # sorted, so the same seed picks the same rows after every rebuild of the lake
+    t = spark.sql(f"SELECT score, year(review_ts) AS year FROM {config.SILVER} ORDER BY score, year").toArrow()
     return t.column("score").to_numpy().astype(float), t.column("year").to_numpy()
 
 

@@ -49,15 +49,15 @@ The FIX ran as an Iceberg UPDATE: 1 of 14 data files rewritten. Bad rows now: 0;
 
 | sample | rows | mean abs error | 95 % CI half-width | CI contained the truth |
 |---|---|---|---|---|
-| 0.1% | 567 | 0.0459 | 0.1078 | 93.7% |
-| 1.0% | 5,682 | 0.0137 | 0.0341 | 94.7% |
-| 10.0% | 56,815 | 0.0044 | 0.0108 | 95.9% |
+| 0.1% | 567 | 0.0442 | 0.1078 | 94.2% |
+| 1.0% | 5,682 | 0.0132 | 0.0341 | 95.0% |
+| 10.0% | 56,815 | 0.0042 | 0.0108 | 96.2% |
 
 True AVG(score) = 4.1832. Each size was sampled 1,000 times. A coverage measured over 1,000 runs is itself uncertain by about +-1.4%, so anything in that band around 95 % means the interval keeps its promise.
 
 ![group by year](charts/group_by_year.png)
 
-GROUP BY year with a 5,682-row budget: the uniform sample misses 3.33 of 14 years on average; the stratified one misses none.
+GROUP BY year with a 5,682-row budget: the uniform sample misses 3.27 of 14 years on average; the stratified one misses none.
 
 ## 5. Sketches
 
