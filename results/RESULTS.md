@@ -25,7 +25,7 @@ Partition pruning, read from Iceberg's own scan counters:
 | score_1_to_5 | the star rating is a whole number from 1 to 5 | 0 | PASS |
 | time_in_range | the review date is inside the dataset's period (1999 to 2012) | 0 | PASS |
 | helpful_votes_consistent | helpful votes are never more than total votes | 2 | FIX |
-| one_review_per_user_product_day | a user reviews a product at most once per day (extra rows have different text, so they are kept) | 3,909 | WARN |
+| one_review_per_user_product_day | a user reviews a product at most once per day (extra rows differ in text or votes, so they are kept) | 3,909 | WARN |
 | not_cross_listed | a review text appears under one product only (Amazon shows one review on every size/flavour variant, so per-product counts include copies) | 173,042 | WARN |
 
 The FIX ran as an Iceberg UPDATE: 1 of 14 data files rewritten. Bad rows now: 0; reading the table at the snapshot before the fix (time travel) still shows 2.

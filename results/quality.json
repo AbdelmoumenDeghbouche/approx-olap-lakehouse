@@ -25,13 +25,13 @@
       "check": "helpful_votes_consistent",
       "severity": "FIX",
       "rule": "helpful votes are never more than total votes",
-      "bad_rows": 0,
-      "status": "PASS"
+      "bad_rows": 2,
+      "status": "FIX"
     },
     {
       "check": "one_review_per_user_product_day",
       "severity": "WARN",
-      "rule": "a user reviews a product at most once per day (extra rows have different text, so they are kept)",
+      "rule": "a user reviews a product at most once per day (extra rows differ in text or votes, so they are kept)",
       "bad_rows": 3909,
       "status": "WARN"
     },
@@ -65,5 +65,5 @@
       "committed_at": "2026-11-11 01:28:37.589000"
     }
   ],
-  "stage_seconds": 25.0
+  "stage_seconds": 15.4
 }

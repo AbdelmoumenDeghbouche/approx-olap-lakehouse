@@ -20,7 +20,7 @@ CHECKS = [  # (name, severity, plain rule, SQL that counts the rows breaking it)
     ("helpful_votes_consistent", "FIX", "helpful votes are never more than total votes",
      HELPFUL_BAD),
     ("one_review_per_user_product_day", "WARN",
-     "a user reviews a product at most once per day (extra rows have different text, so they are kept)",
+     "a user reviews a product at most once per day (extra rows differ in text or votes, so they are kept)",
      f"SELECT count(*) - count(DISTINCT user_id, product_id, review_ts) FROM {S}"),
     ("not_cross_listed", "WARN",
      "a review text appears under one product only (Amazon shows one review on every size/flavour "
@@ -44,16 +44,16 @@ def _latest_snapshot(spark, operation="%"):   # "append" = the snapshot that ing
 
 
 def run(spark):
-    results = []
+    results, before = [], _latest_snapshot(spark, "append")   # the data exactly as ingest wrote it
     for name, severity, rule, sql in CHECKS:
-        bad = _count(spark, sql)
+        bad = _count(spark, sql, snapshot=before)   # same table however many times the stage runs
         results.append({"check": name, "severity": severity, "rule": rule, "bad_rows": bad,
                         "status": "PASS" if bad == 0 else severity})
     failed = [r["check"] for r in results if r["status"] == "FAIL"]
     if failed:
         raise RuntimeError(f"data-quality FAIL: {failed} - fix the source before analysing")
 
-    before = _latest_snapshot(spark, "append")  # so a second run still time-travels to the unfixed data
+    # Repair only if the CURRENT data still has the problem; `before` stays the ingest snapshot.
     if _count(spark, HELPFUL_BAD):
         spark.sql(FIX_SQL)                      # Iceberg writes a NEW snapshot; the old one is untouched
     after = _latest_snapshot(spark)
