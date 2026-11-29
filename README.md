@@ -1,9 +1,9 @@
 # Approximate OLAP on a Lakehouse
 
 A small but complete cloud-style data platform, built on Apache Spark and Apache Iceberg. Raw reviews land in a
-lake, get checked and cleaned, and become an OLAP data cube. Then the cube is answered **approximately** three
-ways: from samples, from sketches, and from a compressed cube. For each one, the project measures what you give
-up in accuracy for what you save in storage.
+lake, get checked and cleaned, and become an OLAP data cube. Then range queries on the cube are answered
+**approximately**, from a compressed cube, and the project measures what you give up in accuracy for what you
+save in storage.
 
 Data: 568,454 Amazon Fine Foods reviews (Stanford SNAP). By Abdelmoumen Deghbouche.
 
@@ -39,12 +39,10 @@ lose when queries are spread evenly over time. Full tables: [`results/RESULTS.md
    |   s2 quality: 6 checks (FAIL / FIX / WARN), the fix is an Iceberg UPDATE -> new snapshot
    |
    +--> s3  GOLD lake.gold.review_cube  GROUP BY CUBE: all 8 groupings, partitioned by cuboid
-   +--> s4  samples   uniform vs stratified, with 95% confidence intervals
-   +--> s5  sketches  HyperLogLog + Count-Min built per Spark task, merged on the driver
-   +--> s6  range cube  prefix sums (exact, 4 reads) vs bucket histograms (approximate, small)
+   +--> s4  range cube  prefix sums (exact, 4 reads) vs bucket histograms (approximate, small)
                  |
                  v
-         s7 report: results/*.json -> charts + RESULTS.md
+         s5 report: results/*.json -> charts + RESULTS.md
 ```
 
 Every table is an Iceberg table in a catalog named `lake`, stored as Parquet files under `warehouse/`. Iceberg
@@ -58,9 +56,7 @@ hidden partitioning, and per-file statistics. The project uses each of these and
 | `s1_ingest` | raw → bronze → silver; hidden partitioning prunes files | a 2012-only query reads **1 of 14** files (198,601 of 568,173 rows) |
 | `s2_quality` | checks with a severity; repair without losing history | 2 rows with more helpful than total votes, fixed by rewriting **1 of 14** files; time travel still shows them. 173,042 reviews (30%) are cross-listed copies |
 | `s3_cube` | the full cube, and what it saves | the cube (586,453 rows) is **bigger than the data**; AVG per year reads 1,868 bytes instead of 6,737,036, with the same answer |
-| `s4_sampling` | answers from samples, with an honest error bar | 1% sample: error 0.013 stars, interval right in 95.0% of 1,000 runs; uniform sampling loses 3.3 of 14 years, stratified loses none |
-| `s5_sketches` | distinct counts and frequencies in kilobytes | 2,048-byte HyperLogLog: 261,232 vs 256,059 users (+2.0%, theory ±2.3%); Count-Min never under-counts |
-| `s6_range_queries` | exact vs compressed range-sum cube | prefix sums: 4 cells per query instead of 1,274 on average; see the finding above |
+| `s4_range_queries` | exact vs compressed range-sum cube | prefix sums: 4 cells per query instead of 1,274 on average; see the finding above |
 
 Every exact answer is cross-checked: the cube against the base table, and prefix sums against brute-force
 scanning and against Spark querying the lake.
@@ -73,9 +69,9 @@ and the Iceberg jar are downloaded).
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt      # Linux/macOS: .venv/bin/python
-.venv/Scripts/python run.py                                    # every stage, about 2 minutes on a laptop
+.venv/Scripts/python run.py                                    # every stage, about 1 minute on a laptop
 .venv/Scripts/python run.py cube range report                  # only some stages
-.venv/Scripts/python -m pytest -q                              # tests for the sketches and the range cube
+.venv/Scripts/python -m pytest -q                              # tests for the range cube
 ```
 
 On Windows, Spark needs two Hadoop helper files (`winutils.exe`, `hadoop.dll`). `lakehouse/spark.py` downloads
@@ -89,10 +85,9 @@ lakehouse/                 reusable pieces, no experiment logic
   config.py                every path, table name and experiment constant
   spark.py                 the SparkSession + Iceberg catalog `lake`
   scan_metrics.py          reads Iceberg's scan counters (files / bytes / rows actually read)
-  sketches.py              HyperLogLog and Count-Min, mergeable
   range_cube.py            prefix-sum cube, bucket histogram, equal-width / equal-count bucketing
-pipeline/                  one file per stage, s1 ... s7
-tests/                     the promises of sketches.py and range_cube.py
+pipeline/                  one file per stage, s1 ... s5
+tests/                     the promises of range_cube.py
 results/                   JSON per stage, charts/, RESULTS.md
 ```
 
@@ -111,8 +106,6 @@ repository has only been run locally. The cloud version is a design, not a measu
 - The histograms assume reviews are spread evenly inside a bucket, and short queries suffer most from that:
   at 192 buckets, queries of up to one week have a median error of 7–12% (depending on bucketing and
   workload), while for queries longer than a year it is under 1%.
-- Sampling is repeated in NumPy on two columns that fit in memory. Spark draws one real sample to show the
-  query path.
 
 ## References
 
@@ -120,11 +113,5 @@ repository has only been run locally. The cloud version is a design, not a measu
   A Relational Aggregation Operator Generalizing Group-By, Cross-Tab, and Sub-Totals.* Data Mining and Knowledge
   Discovery 1(1), 1997.
 - C.-T. Ho, R. Agrawal, N. Megiddo, R. Srikant. *Range Queries in OLAP Data Cubes.* SIGMOD 1997.
-- S. Acharya, P. B. Gibbons, V. Poosala. *Congressional Samples for Approximate Answering of Group-By Queries.*
-  SIGMOD 2000.
-- P. Flajolet, É. Fusy, O. Gandouet, F. Meunier. *HyperLogLog: the analysis of a near-optimal cardinality
-  estimation algorithm.* AofA 2007.
-- G. Cormode, S. Muthukrishnan. *An improved data stream summary: the count-min sketch and its applications.*
-  Journal of Algorithms 55(1), 2005.
 - Dataset: J. McAuley, J. Leskovec. *From amateurs to connoisseurs: modeling the evolution of user expertise
   through online reviews.* WWW 2013. https://snap.stanford.edu/data/web-FineFoods.html

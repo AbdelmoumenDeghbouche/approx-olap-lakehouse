@@ -1,5 +1,5 @@
 {
-  "build_seconds": 2.6,
+  "build_seconds": 1.6,
   "cuboid_rows": {
     "ALL": 1,
     "score": 5,
@@ -22,14 +22,14 @@
         "files_skipped": 0,
         "bytes_read": 6737036,
         "rows_read": 568173,
-        "ms": 417
+        "ms": 260
       },
       "from_cube": {
         "files_read": 1,
         "files_skipped": 7,
         "bytes_read": 1868,
         "rows_read": 14,
-        "ms": 138
+        "ms": 79
       },
       "answer": [
         [
@@ -97,14 +97,14 @@
         "files_skipped": 12,
         "bytes_read": 2260252,
         "rows_read": 198601,
-        "ms": 333
+        "ms": 137
       },
       "from_cube": {
         "files_read": 1,
         "files_skipped": 7,
         "bytes_read": 2501,
         "rows_read": 62,
-        "ms": 181
+        "ms": 78
       },
       "answer": [
         [
@@ -136,14 +136,14 @@
         "files_skipped": 0,
         "bytes_read": 6737036,
         "rows_read": 568173,
-        "ms": 610
+        "ms": 326
       },
       "from_cube": {
         "files_read": 1,
         "files_skipped": 7,
         "bytes_read": 513240,
         "rows_read": 74258,
-        "ms": 210
+        "ms": 77
       },
       "answer": [
         [
@@ -189,5 +189,5 @@
       ]
     }
   },
-  "stage_seconds": 5.6
+  "stage_seconds": 3.1
 }

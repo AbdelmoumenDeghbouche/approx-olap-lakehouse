@@ -102,8 +102,8 @@
     }
   },
   "seconds": {
-    "bronze": 23.1,
-    "bronze_and_silver": 36.7
+    "bronze": 16.1,
+    "bronze_and_silver": 22.7
   },
-  "stage_seconds": 40.0
+  "stage_seconds": 24.0
 }

@@ -12,9 +12,9 @@
       "histogram_192": 53.3
     },
     "microseconds": {
-      "scan_full_array": 7.5,
-      "prefix_sums": 1.2,
-      "histogram_192": 24.6
+      "scan_full_array": 2.3,
+      "prefix_sums": 0.4,
+      "histogram_192": 9.3
     }
   },
   "lake_checks": [
@@ -27,7 +27,7 @@
       ],
       "spark": 11082,
       "prefix": 11082,
-      "spark_ms": 205,
+      "spark_ms": 104,
       "files_read": 2,
       "files_skipped": 12,
       "bytes_read": 717538,
@@ -42,7 +42,7 @@
       ],
       "spark": 5001,
       "prefix": 5001,
-      "spark_ms": 152,
+      "spark_ms": 67,
       "files_read": 2,
       "files_skipped": 11,
       "bytes_read": 2951083,
@@ -57,7 +57,7 @@
       ],
       "spark": 325052,
       "prefix": 325052,
-      "spark_ms": 183,
+      "spark_ms": 142,
       "files_read": 12,
       "files_skipped": 2,
       "bytes_read": 6732303,
@@ -72,7 +72,7 @@
       ],
       "spark": 445,
       "prefix": 445,
-      "spark_ms": 138,
+      "spark_ms": 73,
       "files_read": 1,
       "files_skipped": 12,
       "bytes_read": 1058010,
@@ -87,7 +87,7 @@
       ],
       "spark": 104,
       "prefix": 104,
-      "spark_ms": 108,
+      "spark_ms": 68,
       "files_read": 1,
       "files_skipped": 12,
       "bytes_read": 23561,
@@ -410,5 +410,5 @@
       ]
     }
   },
-  "stage_seconds": 2.8
+  "stage_seconds": 1.5
 }

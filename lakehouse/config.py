@@ -1,6 +1,6 @@
 """Every path, table name and experiment constant, in one place.
 
-Change a number here (a sample size, a sketch width) and every stage that uses it follows.
+Change a number here (a bucket count, the number of queries) and every stage that uses it follows.
 """
 from pathlib import Path
 
@@ -23,13 +23,6 @@ RESULTS = ROOT / "results"           # one JSON per stage + charts + RESULTS.md
 
 # ---- experiments -----------------------------------------------------------------------------------
 SEED = 42
-SAMPLE_FRACTIONS = [0.001, 0.01, 0.10]   # 0.1 %, 1 %, 10 % of the reviews
-SAMPLE_RUNS = 1_000                      # repeats per sample size; 200 was too few (it once showed 90.5 % for a true ~95 %)
-STRATUM_FLOOR = 100                      # stratified sampling: try to keep at least this many rows per year
-
-HLL_P = 11                               # HyperLogLog: 2**11 = 2,048 one-byte registers
-CMS_WIDTH, CMS_DEPTH = 2_000, 4          # Count-Min: 4 rows of 2,000 counters
-
 HIST_BUCKETS = [24, 48, 96, 192, 384, 768]   # compressed range cube: buckets per score along the day axis
 RANGE_QUERIES = 1_000                        # random range-count queries in the workload
 RANGE_MIN_TRUE = 100                         # relative error is reported on queries matching >= 100 reviews

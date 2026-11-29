@@ -8,12 +8,10 @@ import sys
 import time
 
 from lakehouse import config
-from pipeline import (s1_ingest, s2_quality, s3_cube, s4_sampling, s5_sketches, s6_range_queries,
-                      s7_report)
+from pipeline import s1_ingest, s2_quality, s3_cube, s4_range_queries, s5_report
 
 STAGES = {
-    "ingest": s1_ingest, "quality": s2_quality, "cube": s3_cube, "sampling": s4_sampling,
-    "sketches": s5_sketches, "range": s6_range_queries, "report": s7_report,
+    "ingest": s1_ingest, "quality": s2_quality, "cube": s3_cube, "range": s4_range_queries, "report": s5_report,
 }
 
 

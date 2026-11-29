@@ -1,4 +1,4 @@
-"""Stage 6: range-count queries over a (day x score) cube - exact scan, prefix sums, compressed histograms.
+"""Stage 4: range-count queries over a (day x score) cube - exact scan, prefix sums, compressed histograms.
 
 1. Spark aggregates silver into A[day, score] (4,768 days x 5 scores) - the cube we query.
 2. Two workloads of 1,000 random queries each (a day range of 1 day to 13 years, log-uniform, and a

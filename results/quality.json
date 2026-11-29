@@ -47,8 +47,8 @@
     "sql": "UPDATE lake.silver.reviews SET helpful_yes = NULL, helpful_total = NULL WHERE helpful_yes > helpful_total",
     "bad_rows_now": 0,
     "bad_rows_when_read_at_old_snapshot": 2,
-    "snapshot_before": 5626989367294248005,
-    "snapshot_after": 8421713650894918654,
+    "snapshot_before": 3182278366077339385,
+    "snapshot_after": 6481936295517752111,
     "operation": "overwrite",
     "data_files_rewritten": 1,
     "data_files_total": 14
@@ -63,7 +63,17 @@
       "snapshot_id": 8421713650894918654,
       "operation": "overwrite",
       "committed_at": "2026-11-11 01:28:37.589000"
+    },
+    {
+      "snapshot_id": 3182278366077339385,
+      "operation": "append",
+      "committed_at": "2026-11-24 11:47:27.281000"
+    },
+    {
+      "snapshot_id": 6481936295517752111,
+      "operation": "overwrite",
+      "committed_at": "2026-11-24 11:47:35.149000"
     }
   ],
-  "stage_seconds": 15.4
+  "stage_seconds": 7.2
 }
